@@ -1,4 +1,4 @@
-// Paste your Supabase URL and key here
+
 const supabaseUrl = 'https://lirhoqnnhwciruraqwjt.supabase.co';
 const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxpcmhvcW5uaHdjaXJ1cmFxd2p0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTgxMzg0NjAsImV4cCI6MjA3MzcxNDQ2MH0.Wi8-RpsbBll2cJsKYvPPge2x1FdD62vcCKgQLgP9ORE';
 
@@ -84,13 +84,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     renderTasks();
 
-    // --- Image Upload Functions and Event Listeners (New) ---
+
     async function uploadImage(file) {
         if (!file) return;
 
         const fileName = `${Date.now()}_${file.name}`;
         
-        // Upload the image to the 'images' bucket
+
         const { data, error } = await supabase.storage
             .from('images')
             .upload(fileName, file, {
@@ -108,7 +108,7 @@ document.addEventListener('DOMContentLoaded', () => {
             .from('images')
             .getPublicUrl(data.path);
 
-        // Display the uploaded image
+
         const imgElement = document.createElement('img');
         imgElement.src = publicUrl;
         imgElement.alt = "Uploaded Image";
@@ -123,7 +123,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         dragArea.addEventListener('click', () => fileInput.click());
 
-        // Handle file drop events
+
         dragArea.addEventListener('dragover', (e) => {
             e.preventDefault();
             dragArea.classList.add('bg-gray-600');
@@ -144,7 +144,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (fileInput) {
-        // Handle file selection via input
+
         fileInput.addEventListener('change', (e) => {
             const file = e.target.files[0];
             if (file) {

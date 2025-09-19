@@ -8,7 +8,7 @@ const passwordInput = document.getElementById("password");
 const signupBtn = document.getElementById("signup");
 const loginBtn = document.getElementById("login");
 
-///=============================================///
+
 
 async function signUp(email, password) {
   const { data, error } = await supabase.auth.signUp({ email, password });
